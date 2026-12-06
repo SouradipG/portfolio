@@ -20,6 +20,58 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'relay',
+    name: 'Relay',
+    tagline: 'A multi tenant AI gateway that streams chat, runs long jobs in the background, keeps every team inside its token budget and fails over between providers.',
+    year: '2026',
+    repo: 'https://github.com/SouradipG/relay',
+    stack: ['Java 25', 'Spring Boot 4', 'Spring AI 2', 'MongoDB', 'Redis', 'Server Sent Events'],
+    problem:
+      'Once a few teams build on LLMs, the same things break. Providers answer 429 and have outages. Token cost is only known after the call. One team’s batch job uses the whole quota and another team’s chat starts failing. Streams get cut by load balancers and deploys, and a user who closes the tab leaves the model generating tokens that are still billed. Relay puts all of that in one place.',
+    design: [
+      'Chat streams over Server Sent Events. Everything that can be refused is refused before the stream opens, as a normal error with a status code, and failures after the first token are reported as events.',
+      'Longer work goes through jobs that return 202 with an id. Workers claim jobs with a lease in MongoDB, retry with exponential backoff and jitter, dead letter with the reason, and notify through signed webhooks.',
+      'Token budgets per tenant live in Redis: estimate, reserve, call, then settle with the real usage, so budgets do not drift by the estimation error.',
+      'A router tries providers in order behind a circuit breaker and an adaptive concurrency limit each. A Spring AI adapter puts any model Spring AI supports behind the same rules.',
+    ],
+    decisions: [
+      {
+        title: 'Fail over only before the first token',
+        body: 'Switching providers mid stream would restart the answer and bill twice. So failover happens while waiting for the provider to accept, and a stream that breaks later tells the client exactly how many chunks it got.',
+      },
+      {
+        title: 'Fair scheduling across tenants',
+        body: 'Stride scheduling gives each tenant worker time in proportion to its weight, however many jobs it has queued. In the tests, a tenant with 10 jobs behind a flood of 200 finishes after fewer than 40 of the flood, against more than 180 with FIFO.',
+      },
+      {
+        title: 'Leases with fencing',
+        body: 'A worker that dies loses its lease and another takes the job over. A worker that was only slow comes back to find its write refused, so the tenant sees one result and gets one webhook.',
+      },
+      {
+        title: 'Cancel what nobody reads',
+        body: 'When the client disconnects, the upstream connection is closed so the provider stops generating, and the unused part of the token reservation is refunded.',
+      },
+    ],
+    next: ['Hard per tenant job caps with a Redis semaphore', 'Output schema validation with a bounded repair retry', 'Published drill numbers for floods, provider 429s and deploys'],
+    diagram: [
+      ['Tenant apps'],
+      ['Chat over SSE', 'Job queue and workers'],
+      ['Token budget'],
+      ['Router with breakers'],
+      ['Provider A', 'Provider B', 'Spring AI model'],
+    ],
+    edges: [
+      ['Tenant apps', 'Chat over SSE'],
+      ['Tenant apps', 'Job queue and workers'],
+      ['Chat over SSE', 'Token budget'],
+      ['Job queue and workers', 'Token budget'],
+      ['Token budget', 'Router with breakers'],
+      ['Router with breakers', 'Provider A'],
+      ['Router with breakers', 'Provider B'],
+      ['Router with breakers', 'Spring AI model'],
+    ],
+  },
+  {
     slug: 'ledgerline',
     name: 'Ledgerline',
     tagline: 'A double entry payments ledger that stays correct under concurrent transfers, client retries and crashes halfway through a request.',
@@ -128,58 +180,6 @@ export const projects: Project[] = [
       ['Holds and purchase', 'PostgreSQL'],
       ['PostgreSQL', 'Reconciler'],
       ['Redis', 'Reconciler'],
-    ],
-  },
-  {
-    slug: 'relay',
-    name: 'Relay',
-    tagline: 'A multi tenant AI gateway that streams chat, runs long jobs in the background, keeps every team inside its token budget and fails over between providers.',
-    year: '2026',
-    repo: 'https://github.com/SouradipG/relay',
-    stack: ['Java 25', 'Spring Boot 4', 'Spring AI 2', 'MongoDB', 'Redis', 'Server Sent Events'],
-    problem:
-      'Once a few teams build on LLMs, the same things break. Providers answer 429 and have outages. Token cost is only known after the call. One team’s batch job uses the whole quota and another team’s chat starts failing. Streams get cut by load balancers and deploys, and a user who closes the tab leaves the model generating tokens that are still billed. Relay puts all of that in one place.',
-    design: [
-      'Chat streams over Server Sent Events. Everything that can be refused is refused before the stream opens, as a normal error with a status code, and failures after the first token are reported as events.',
-      'Longer work goes through jobs that return 202 with an id. Workers claim jobs with a lease in MongoDB, retry with exponential backoff and jitter, dead letter with the reason, and notify through signed webhooks.',
-      'Token budgets per tenant live in Redis: estimate, reserve, call, then settle with the real usage, so budgets do not drift by the estimation error.',
-      'A router tries providers in order behind a circuit breaker and an adaptive concurrency limit each. A Spring AI adapter puts any model Spring AI supports behind the same rules.',
-    ],
-    decisions: [
-      {
-        title: 'Fail over only before the first token',
-        body: 'Switching providers mid stream would restart the answer and bill twice. So failover happens while waiting for the provider to accept, and a stream that breaks later tells the client exactly how many chunks it got.',
-      },
-      {
-        title: 'Fair scheduling across tenants',
-        body: 'Stride scheduling gives each tenant worker time in proportion to its weight, however many jobs it has queued. In the tests, a tenant with 10 jobs behind a flood of 200 finishes after fewer than 40 of the flood, against more than 180 with FIFO.',
-      },
-      {
-        title: 'Leases with fencing',
-        body: 'A worker that dies loses its lease and another takes the job over. A worker that was only slow comes back to find its write refused, so the tenant sees one result and gets one webhook.',
-      },
-      {
-        title: 'Cancel what nobody reads',
-        body: 'When the client disconnects, the upstream connection is closed so the provider stops generating, and the unused part of the token reservation is refunded.',
-      },
-    ],
-    next: ['Hard per tenant job caps with a Redis semaphore', 'Output schema validation with a bounded repair retry', 'Published drill numbers for floods, provider 429s and deploys'],
-    diagram: [
-      ['Tenant apps'],
-      ['Chat over SSE', 'Job queue and workers'],
-      ['Token budget'],
-      ['Router with breakers'],
-      ['Provider A', 'Provider B', 'Spring AI model'],
-    ],
-    edges: [
-      ['Tenant apps', 'Chat over SSE'],
-      ['Tenant apps', 'Job queue and workers'],
-      ['Chat over SSE', 'Token budget'],
-      ['Job queue and workers', 'Token budget'],
-      ['Token budget', 'Router with breakers'],
-      ['Router with breakers', 'Provider A'],
-      ['Router with breakers', 'Provider B'],
-      ['Router with breakers', 'Spring AI model'],
     ],
   },
 ];
