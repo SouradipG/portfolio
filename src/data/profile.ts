@@ -4,20 +4,20 @@
 export const profile = {
   name: 'Souradip Ganguly',
   shortName: 'Souradip',
-  role: 'Lead Java Backend Engineer',
+  role: 'Lead AI Backend Engineer',
   company: 'Bounteous',
   location: 'Kolkata, India',
   email: 'souradip.g.21@gmail.com',
   github: 'https://github.com/SouradipG',
   linkedin: 'https://www.linkedin.com/in/souradip/',
   resume: '/souradip-ganguly-resume.pdf',
-  pitch: 'I design and build Java backends that carry real traffic and real money, and I keep them running in production.',
+  pitch: 'I build AI products on backends that carry real traffic, and I use AI to ship them faster without cutting corners.',
   intro: [
-    'I’m a lead backend engineer at Bounteous, where I lead backend work on British Telecom’s digital ordering platform. The services my team runs handle more than 10 million API calls a month, and the order handover service I launched lifted order volume by 30% in its first three months.',
-    'Over six years in telecom, banking and insurance I’ve built new services from a blank page, rebuilt legacy systems that were still carrying the business, and moved more than 6 million insurance policies onto a modern platform. I care most about the parts that decide whether a system survives production: concurrency that stays correct under load, retries that never charge anyone twice, and failures that slow things down instead of taking them down.',
-    'I lead and mentor a team of five to seven engineers, and I use AI where it makes us faster without letting it make the decisions. Outside work I build the hard parts myself: a payments ledger, a flash sale backend and a multi tenant AI gateway, each tested against the failures that usually break systems like them.',
+    'I’m a lead backend engineer at Bounteous who builds with AI every day. I lead backend work on British Telecom’s digital ordering platform, where my team’s services handle more than 10 million API calls a month and the order handover service I launched lifted order volume by 30% in its first three months.',
+    'Over seven years in telecom, banking and insurance I’ve built new services from a blank page, rebuilt legacy systems that were still carrying the business, and moved more than 6 million insurance policies onto a modern platform. I care most about the parts that decide whether a system survives production: concurrency that stays correct under load, retries that never charge anyone twice, and failures that slow things down instead of taking them down.',
+    'I lead and mentor five to seven engineers and use AI across design, architecture reviews, coding and testing, which has made our delivery about 20% faster. Outside work I build agentic AI and the hard backend parts myself: a multi tenant AI gateway with token budgets and provider failover, a payments ledger and a flash sale backend, each tested against the failures that usually break systems like them.',
   ],
-  openTo: 'Open to senior and lead backend roles',
+  openTo: 'Open to AI engineering and lead backend roles',
 };
 
 export const metrics = [
@@ -57,11 +57,11 @@ export const experience: Role[] = [
     summary:
       'Leading backend modernisation for British Telecom, where most orders still come in through contact centre and store channels rather than the website.',
     points: [
-      'Launched a service that lets contact centre and store staff place orders on the new digital journey instead of old screens. Orders went up 30%+ in 3 months.',
+      'Use AI across solution design, architecture reviews, coding and testing, making delivery about 20% faster.',
       'Built AI powered dashboards that show stakeholders where every order stands and give sales agents a leaderboard to compete on.',
+      'Launched a service that lets contact centre and store staff place orders on the new digital journey instead of old screens. Orders went up 30%+ in 3 months.',
       'Microservices now handle 10M+ API calls a month. Reworked the order APIs (35% more efficient processing) and moved the busiest flows to Spring WebFlux ahead of a 50% jump in traffic.',
       'Automated manual steps on 1M+ records, so business teams spend 40% less time on them.',
-      'Use AI across solution design, architecture reviews, coding and testing, making delivery about 20% faster.',
       'Mentor 5 to 7 engineers. Also review code, run releases and handle production incidents.',
     ],
     stack: ['Java 21', 'Spring Boot', 'Microservices', 'MongoDB', 'AWS ECS', 'Amazon S3', 'REST', 'GraphQL', 'Spring WebFlux', 'Agentic AI'],
@@ -98,17 +98,22 @@ export const experience: Role[] = [
 export const buildingWith = ['Java 25', 'Spring Boot 4', 'Spring AI 2.0', 'Model Context Protocol', 'Virtual threads', 'Apache Kafka', 'Kubernetes', 'OpenTelemetry'];
 
 export const skills = [
+  { group: 'AI engineering', items: ['Agentic AI', 'AI agents', 'LLM orchestration', 'Tool calling', 'RAG', 'Vector databases', 'MCP', 'Spring AI', 'Claude Code'] },
+  { group: 'Architecture', items: ['Microservices', 'Distributed systems', 'System design', 'Event driven architecture', 'Scalability', 'High availability', 'Concurrency'] },
   { group: 'Languages', items: ['Java (17, 21, 25)', 'SQL', 'Python'] },
   { group: 'Backend', items: ['Spring Boot', 'Spring WebFlux', 'Spring Security', 'Spring Data JPA', 'Hibernate', 'REST APIs', 'GraphQL', 'gRPC'] },
-  { group: 'Architecture', items: ['Microservices', 'Distributed systems', 'System design', 'Event driven architecture', 'Scalability', 'High availability', 'Concurrency'] },
   { group: 'Data and messaging', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Elasticsearch', 'Apache Kafka'] },
   { group: 'Cloud and DevOps', items: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD', 'GitHub Actions', 'Jenkins'] },
   { group: 'Observability and testing', items: ['OpenTelemetry', 'Prometheus', 'Grafana', 'JUnit', 'Mockito', 'Testcontainers'] },
-  { group: 'AI engineering', items: ['Agentic AI', 'AI agents', 'LLM orchestration', 'Tool calling', 'RAG', 'Vector databases', 'MCP', 'Spring AI', 'Claude Code'] },
   { group: 'Leadership', items: ['Mentoring', 'Code reviews', 'Stakeholder communication', 'Cross team collaboration', 'Agile and Scrum'] },
 ];
 
 export const helpWith = [
+  {
+    title: 'AI where it earns its place',
+    body: 'LLM features beside deterministic code, with fallbacks, guardrails and numbers you can trust, used where they make people faster and left out where they don’t.',
+    subject: 'AI in the backend',
+  },
   {
     title: 'Building backends from scratch',
     body: 'New services designed for production from day one: clean APIs, safe concurrency, idempotency and caching, so they hold up when traffic spikes or a dependency fails.',
@@ -120,12 +125,7 @@ export const helpWith = [
     subject: 'Legacy modernisation',
   },
   {
-    title: 'AI where it earns its place',
-    body: 'LLM features beside deterministic code, with fallbacks, guardrails and numbers you can trust, used where they make people faster and left out where they don’t.',
-    subject: 'AI in the backend',
-  },
-  {
-    title: 'Leading a backend team',
+    title: 'Leading an engineering team',
     body: 'Service design, API contracts, reviews and mentoring, for a team that needs to ship at scale without breaking things.',
     subject: 'Lead backend role',
   },

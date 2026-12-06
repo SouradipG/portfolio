@@ -21,6 +21,7 @@ src/
   pages/               home page, one page per project, 404
 public/                resume PDF, social preview image, favicon, robots.txt
 scripts/og.mjs         regenerates public/og.png from scripts/og.html
+scripts/resume.html    source for the resume PDF (print it with headless Chrome)
 ```
 
 All of the content lives in `src/data`, so updating the site after a job change or a new project means editing one file.
